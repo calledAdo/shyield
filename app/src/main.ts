@@ -11,8 +11,10 @@ import { renderIcons } from "./ui/icons.js";
 import { bindShell } from "./ui/shell.js";
 import { actionController } from "./ui/action-controller.js";
 import { PageLifecycle } from "./ui/page-lifecycle.js";
+import { keeperHealth } from "./lib/keeper-health.js";
 
 const pageLifecycle = new PageLifecycle();
+keeperHealth.start();
 let renderGeneration = 0;
 
 async function render(): Promise<void> {

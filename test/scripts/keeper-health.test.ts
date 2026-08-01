@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   detectUnexpectedDebtReduction,
   evaluateHealth,
+  KEEPER_HEALTH_HEADERS,
 } from "../../scripts/lib/keeper.js";
 
 const base = {
@@ -14,6 +15,14 @@ const base = {
 };
 
 describe("keeper health", () => {
+  it("is publicly readable without browser caching", () => {
+    assert.deepEqual(KEEPER_HEALTH_HEADERS, {
+      "access-control-allow-origin": "*",
+      "cache-control": "no-store",
+      "content-type": "application/json",
+    });
+  });
+
   it("is healthy after a recent successful cycle", () => {
     assert.deepEqual(evaluateHealth(base), { healthy: true, reason: "ok" });
   });

@@ -21,6 +21,7 @@ export interface BorrowDependencies {
   endsAt: bigint;
   pool: Address;
   account: Address;
+  keeperReady(): Promise<void>;
   liquidity(): Promise<bigint>;
   ethBalance(): Promise<bigint>;
   gasPrice(): Promise<bigint>;
@@ -48,6 +49,8 @@ export async function executeSupply(amount: bigint, dependencies: SupplyDependen
 }
 
 export async function executeBorrow(amount: bigint, dependencies: BorrowDependencies, action: ActionHandle): Promise<Hash> {
+  action.preparing("Starting private settlement service.");
+  await dependencies.keeperReady();
   action.preparing("Checking liquidity and the Sepolia network fee.");
   const [liquidity, ethBalance, gasPrice] = await Promise.all([dependencies.liquidity(), dependencies.ethBalance(), dependencies.gasPrice()]);
   const hash = await submitBorrow({ amount, available: dependencies.available, liquidity, ethBalance, gasPrice, privacyFeeBps: dependencies.privacyFeeBps }, {

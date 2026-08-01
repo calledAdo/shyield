@@ -7,6 +7,7 @@ describe("parseConfig", () => {
       rpcUrl: "https://rpc.example/",
       explorerBaseUrl: "https://sepolia.etherscan.io",
       reownProjectId: undefined,
+      keeperHealthUrl: undefined,
     });
   });
 
@@ -25,5 +26,16 @@ describe("parseConfig", () => {
   it("rejects missing and non-http RPC URLs", () => {
     expect(() => parseConfig({})).toThrow("Invalid Sepolia RPC URL");
     expect(() => parseConfig({ VITE_SEPOLIA_RPC_URL: "ws://rpc.example" })).toThrow("Invalid Sepolia RPC URL");
+  });
+
+  it("accepts an optional HTTP keeper health URL and rejects unsafe protocols", () => {
+    expect(parseConfig({
+      VITE_SEPOLIA_RPC_URL: "https://rpc.example",
+      VITE_KEEPER_HEALTH_URL: "https://shyield-keeper.onrender.com/healthz",
+    }).keeperHealthUrl).toBe("https://shyield-keeper.onrender.com/healthz");
+    expect(() => parseConfig({
+      VITE_SEPOLIA_RPC_URL: "https://rpc.example",
+      VITE_KEEPER_HEALTH_URL: "file:///healthz",
+    })).toThrow("Invalid keeper health URL");
   });
 });

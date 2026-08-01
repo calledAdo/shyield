@@ -12,10 +12,10 @@ import { createViemHandleClient } from "@iexec-nox/handle";
 import { ASSETS } from "../config/addresses.js";
 import {
   loadPoolLocation,
-  parsePort,
   parsePositiveInteger,
   parsePrivateKey,
   parseTimerMs,
+  resolveKeeperHealthBinding,
   DEFAULT_SEPOLIA_RPC_URL,
 } from "./lib/config.js";
 import {
@@ -24,6 +24,7 @@ import {
   detectUnexpectedDebtReduction,
   evaluateHealth,
   runKeeperCycle,
+  KEEPER_HEALTH_HEADERS,
   type EpochSnapshot,
   type KeeperAdapter,
   type KeeperEvent,
@@ -443,8 +444,7 @@ async function main() {
 
   let server: ReturnType<typeof createServer> | undefined;
   if (!once) {
-    const port = parsePort(process.env.KEEPER_HEALTH_PORT ?? "8787");
-    const host = process.env.KEEPER_HEALTH_HOST ?? "127.0.0.1";
+    const { port, host } = resolveKeeperHealthBinding(process.env);
     server = createServer((request, response) => {
       if (request.url !== "/healthz") {
         response.writeHead(404).end("not found\n");
@@ -457,9 +457,7 @@ async function main() {
         lastError: runtime.lastError ?? runtime.debtAlert,
         rpcHealthy: runtime.rpcHealthy,
       });
-      response.writeHead(health.healthy ? 200 : 503, {
-        "content-type": "application/json",
-      });
+      response.writeHead(health.healthy ? 200 : 503, KEEPER_HEALTH_HEADERS);
       response.end(
         `${toJson({
           status: health.healthy ? "ok" : "degraded",

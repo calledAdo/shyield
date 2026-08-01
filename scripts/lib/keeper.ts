@@ -1,5 +1,11 @@
 import type { Address } from "viem";
 
+export const KEEPER_HEALTH_HEADERS = Object.freeze({
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "content-type": "application/json",
+});
+
 export type KeeperEvent =
   | { kind: "action"; epoch: bigint; user: Address }
   | { kind: "finalized"; epoch: bigint; user: Address }

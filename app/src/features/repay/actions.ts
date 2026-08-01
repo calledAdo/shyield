@@ -14,6 +14,7 @@ export interface RepayDependencies {
   currentDebt: bigint;
   privateBalance: bigint;
   privacyFeeBps: bigint;
+  keeperReady(): Promise<void>;
   walletBalance(): Promise<bigint>;
   allowance(): Promise<bigint>;
   approve(amount: bigint, progress: WriteProgress): Promise<Hash>;
@@ -31,6 +32,8 @@ function progress(action: ActionHandle, wallet: string, confirming: string): Wri
 }
 
 export async function executeRepay(requested: bigint, deps: RepayDependencies, action: ActionHandle): Promise<Hash> {
+  action.preparing("Starting private settlement service.");
+  await deps.keeperReady();
   const quote = quoteRepay(requested, deps.currentDebt, deps.privacyFeeBps);
   const topUp = requiredTopUp(quote.total, deps.privateBalance);
   action.preparing("Checking your repayment balance.");

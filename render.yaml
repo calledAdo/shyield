@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: shyield-keeper
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run keeper:sepolia
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.1
+      - key: PRIVATE_KEY
+        sync: false
+      - key: SEPOLIA_RPC_URL
+        sync: false
+      - key: KEEPER_CONFIRMATIONS
+        value: "3"
+      - key: KEEPER_INTERVAL_MS
+        value: "15000"
+      - key: KEEPER_SCAN_CHUNK
+        value: "5000"
+      - key: KEEPER_HEALTH_HOST
+        value: 0.0.0.0

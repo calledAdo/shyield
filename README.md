@@ -120,9 +120,11 @@ npm run dev
 ```
 
 `VITE_SEPOLIA_RPC_URL` is required. `VITE_REOWN_PROJECT_ID` is optional and enables WalletConnect;
-injected EVM wallets remain available without it. Pool addresses and deployment blocks are held in
-the checked-in registry, while asset identity, mode, and terms are read from the contracts. Normal
-test, typecheck, and build commands regenerate the pool ABI from the compiled root artifact first.
+injected EVM wallets remain available without it. `VITE_KEEPER_HEALTH_URL` is optional locally and
+should point to the hosted keeper's `/healthz` endpoint in production. Pool addresses and deployment
+blocks are held in the checked-in registry, while asset identity, mode, and terms are read from the
+contracts. Normal test, typecheck, and build commands regenerate the pool ABI from the compiled root
+artifact first.
 
 The connected workspace automatically requests owner-authorized access to private values. A failed
 signature leaves public collateral visible and offers one retry control; there is no decrypt or
@@ -145,6 +147,33 @@ read-only live Aave probe checks the current Sepolia market separately:
 ```bash
 SEPOLIA_RPC_URL=https://... npx tsx scripts/check-aave.ts
 ```
+
+## Free hosted deployment
+
+Deploy the keeper first so its public health URL can be supplied to the frontend. The checked-in
+`render.yaml` creates a Render Free web service with the correct build command, start command,
+health check, public bind address, and runtime port handling.
+
+1. In Render, choose **New > Blueprint** and connect this GitHub repository.
+2. Apply the detected `render.yaml` blueprint.
+3. Enter `SEPOLIA_RPC_URL` and `PRIVATE_KEY` when prompted. Use a dedicated, funded Sepolia keeper
+   account; never use a borrower wallet or expose this key to Vercel.
+4. Wait for the service to become live, then open
+   `https://<render-service>.onrender.com/healthz`. A healthy cycle returns `status: "ok"`.
+
+Deploy the frontend after the keeper:
+
+1. In Vercel, import `calledAdo/shyield`. Leave the repository root as the project root; the
+   checked-in `vercel.json` compiles the contracts before building `app/` and configures SPA routes.
+2. Add `VITE_SEPOLIA_RPC_URL`, `VITE_REOWN_PROJECT_ID`, and
+   `VITE_KEEPER_HEALTH_URL=https://<render-service>.onrender.com/healthz` to Production environment
+   variables.
+3. Deploy, then verify `/`, `/app`, and the registered pool route on the generated Vercel domain.
+
+Render Free services sleep after an idle period. The browser wakes the keeper on app load, keeps it
+warm while the app is open, and waits for readiness before borrow or repay wallet requests. A cold
+start can take about a minute; the action dialog reports that the private settlement service is
+starting rather than presenting a wallet request too early.
 
 ## Deployment
 
@@ -235,11 +264,12 @@ Useful settings:
 | `KEEPER_SCAN_CHUNK` | `5000` | Maximum block range per log query |
 | `KEEPER_CONFIRMATIONS` | `3` | Confirmations required for scans and keeper writes |
 | `KEEPER_HEALTH_HOST` | `127.0.0.1` | Health listener bind address |
-| `KEEPER_HEALTH_PORT` | `8787` | Health listener port |
+| `KEEPER_HEALTH_PORT` | `PORT`, then `8787` | Health listener port; Render supplies `PORT` |
 
 `GET /healthz` returns HTTP 200 for a recent successful cycle and HTTP 503 for stale or degraded
 operation. It includes liveness, scan progress, transition counts, and public Aave `aWETH`,
 variable-debt USDC, and loose-USDC balances. It never decrypts a user position.
+The endpoint allows cross-origin browser health checks and disables response caching.
 It also compares confirmed aggregate debt snapshots with public settlement/liquidation events. An
 unexplained debt reduction creates a persistent degraded-health alert, catching outside Aave
 repayments that could desynchronize the pooled public position from private accounting.

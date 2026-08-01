@@ -10,6 +10,7 @@ function deps(privateBalance = 0n) {
   return {
     chainId: 11155111, pool: "0x0000000000000000000000000000000000000002", account: "0x0000000000000000000000000000000000000001",
     epoch: 4n, endsAt: 100n, currentDebt: 100_000_000n, privateBalance, privacyFeeBps: 25n,
+    keeperReady: vi.fn(async () => undefined),
     walletBalance: vi.fn(async () => 200_000_000n), allowance: vi.fn(async () => 0n),
     approve: vi.fn(async () => hash), fund: vi.fn(async () => hash),
     prepare: vi.fn(async () => ({ amountHandle: hash, amountProof: "0x12", directionHandle: hash, directionProof: "0x34" } as const)),
@@ -23,6 +24,7 @@ it("approves and funds only the exact shortfall before encrypted repayment", asy
   expect(input.approve).toHaveBeenCalledWith(80_250_000n, expect.anything());
   expect(input.fund).toHaveBeenCalledWith(80_250_000n, expect.anything());
   expect(input.prepare).toHaveBeenCalledWith(100_000_000n, true);
+  expect(input.keeperReady.mock.invocationCallOrder[0]).toBeLessThan(input.walletBalance.mock.invocationCallOrder[0]);
   expect(input.savePending).toHaveBeenCalledWith(expect.objectContaining({ kind: "repay", endsAt: 100n }));
 });
 

@@ -6,6 +6,7 @@ import {
   parseBlockNumber,
   parsePositiveInteger,
   parseTimerMs,
+  resolveKeeperHealthBinding,
   resolvePoolPolicy,
   resolvePoolLocation,
 } from "../../scripts/lib/config.js";
@@ -59,6 +60,18 @@ describe("script configuration", () => {
   it("rejects timer values that Node would clamp into a hot loop", () => {
     assert.equal(parseTimerMs("15000", "KEEPER_INTERVAL_MS"), 15_000);
     assert.throws(() => parseTimerMs("2147483648", "KEEPER_INTERVAL_MS"));
+  });
+
+  it("uses Render PORT while preserving explicit keeper health overrides", () => {
+    assert.deepEqual(resolveKeeperHealthBinding({ PORT: "10000" }), {
+      host: "127.0.0.1",
+      port: 10_000,
+    });
+    assert.deepEqual(resolveKeeperHealthBinding({
+      PORT: "10000",
+      KEEPER_HEALTH_PORT: "8787",
+      KEEPER_HEALTH_HOST: "0.0.0.0",
+    }), { host: "0.0.0.0", port: 8_787 });
   });
 
   it("resolves an explicit immutable pool policy mode", () => {

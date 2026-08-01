@@ -64,6 +64,16 @@ export function parsePort(value: string | undefined, name = "KEEPER_HEALTH_PORT"
   return parsed;
 }
 
+export function resolveKeeperHealthBinding(
+  env: Environment,
+): { host: string; port: number } {
+  const explicitPort = env.KEEPER_HEALTH_PORT;
+  return {
+    host: env.KEEPER_HEALTH_HOST ?? "127.0.0.1",
+    port: parsePort(explicitPort ?? env.PORT ?? "8787", explicitPort === undefined && env.PORT !== undefined ? "PORT" : "KEEPER_HEALTH_PORT"),
+  };
+}
+
 export function parseTimerMs(value: string | undefined, name: string): number {
   const parsed = parsePositiveInteger(value, name);
   const maxTimerMs = 2_147_483_647n;

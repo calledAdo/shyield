@@ -2,6 +2,7 @@ import { formatUnits, parseUnits } from "viem";
 import { publicClient } from "../../lib/clients.js";
 import { errorMessage } from "../../lib/errors.js";
 import { pendingActionStore } from "../../lib/pending-action.js";
+import { keeperHealth } from "../../lib/keeper-health.js";
 import type { ActivityKind, ActivityScope } from "../../lib/activity-store.js";
 import type { ProtocolService } from "../../lib/protocol.js";
 import type { PositionSnapshot, PositionState, PrivatePosition } from "../../lib/types.js";
@@ -147,6 +148,7 @@ export function mountBorrow(root: HTMLElement, protocol: ProtocolService, observ
         run: (amount, action) => executeBorrow(amount, {
           chainId: protocol.pool.chainId, available: portfolio.available, privacyFeeBps: position.privacyFeeBps, epoch: position.currentEpoch, endsAt: position.epochEndsAt,
           pool: protocol.pool.address, account: protocol.account, liquidity: () => protocol.usdcLiquidity(),
+          keeperReady: () => keeperHealth.ensureReady(),
           ethBalance: () => publicClient.getBalance({ address: protocol.account }), gasPrice: () => publicClient.getGasPrice(),
           prepare: (value, direction) => protocol.prepareAction(value, direction), estimate: (prepared) => protocol.estimateAction(prepared),
           send: (prepared, progress) => protocol.sendPreparedAction(prepared, progress), savePending: (pending) => pendingActionStore.save(pending), refresh: () => observer.refreshNow(),
@@ -163,6 +165,7 @@ export function mountBorrow(root: HTMLElement, protocol: ProtocolService, observ
         run: (amount, action) => executeRepay(amount, {
           chainId: protocol.pool.chainId, pool: protocol.pool.address, account: protocol.account, epoch: position.currentEpoch, endsAt: position.epochEndsAt,
           currentDebt: privatePosition.currentDebt, privateBalance: privatePosition.claimable, privacyFeeBps: position.privacyFeeBps,
+          keeperReady: () => keeperHealth.ensureReady(),
           walletBalance: () => protocol.tokenBalance(asset), allowance: () => protocol.tokenAllowance(asset),
           approve: (value, progress) => protocol.approveBorrowAsset(value, progress), fund: (value, progress) => protocol.fundPrivateBalance(value, protocol.account, progress),
           prepare: (value, direction) => protocol.prepareAction(value, direction), estimate: (prepared) => protocol.estimateAction(prepared),

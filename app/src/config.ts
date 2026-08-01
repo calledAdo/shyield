@@ -4,6 +4,7 @@ export interface AppConfig {
   rpcUrl: string;
   explorerBaseUrl: string;
   reownProjectId?: string;
+  keeperHealthUrl?: string;
 }
 
 export function parseConfig(env: Record<string, string | undefined>): AppConfig {
@@ -20,10 +21,20 @@ export function parseConfig(env: Record<string, string | undefined>): AppConfig 
     ? rawReownProjectId
     : undefined;
 
+  let keeperHealthUrl: string | undefined;
+  if (env.VITE_KEEPER_HEALTH_URL) {
+    let parsed: URL;
+    try { parsed = new URL(env.VITE_KEEPER_HEALTH_URL); }
+    catch { throw new Error("Invalid keeper health URL"); }
+    if (!/^https?:$/.test(parsed.protocol)) throw new Error("Invalid keeper health URL");
+    keeperHealthUrl = parsed.toString();
+  }
+
   return {
     rpcUrl: rpcUrl.toString(),
     explorerBaseUrl: "https://sepolia.etherscan.io",
     reownProjectId,
+    keeperHealthUrl,
   };
 }
 
