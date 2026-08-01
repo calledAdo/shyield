@@ -1,0 +1,34 @@
+{
+  "name": "shielded-credit-pool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Confidential leverage on unmodified Aave v3, powered by the iExec Nox confidential computing layer.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "hardhat compile",
+    "test": "hardhat test",
+    "test:scripts": "tsx --test test/scripts/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "keeper:sepolia": "tsx scripts/keeper.ts",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia"
+  },
+  "dependencies": {
+    "@iexec-nox/handle": "^0.1.0-beta.13",
+    "@iexec-nox/nox-confidential-contracts": "^0.2.0",
+    "@iexec-nox/nox-protocol-contracts": "^0.2.4",
+    "@openzeppelin/contracts": "^5.6.1",
+    "viem": "^2.46.3"
+  },
+  "devDependencies": {
+    "@iexec-nox/nox-hardhat-plugin": "^0.1.0-beta.2",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.3",
+    "@tsconfig/node22": "^22.0.2",
+    "@types/node": "^22.11.0",
+    "hardhat": "^3.4.0",
+    "typescript": "~5.8.0"
+  },
+  "overrides": {
+    "@nomicfoundation/hardhat-node-test-runner": "3.0.9"
+  }
+}

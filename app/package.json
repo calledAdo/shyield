@@ -1,0 +1,30 @@
+{
+  "name": "shielded-credit-pool-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "sync:abi": "node scripts/sync-pool-abi.mjs",
+    "prebuild": "npm run sync:abi",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "pretypecheck": "npm run sync:abi",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run sync:abi",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@iexec-nox/handle": "^0.1.0-beta.13",
+    "@walletconnect/ethereum-provider": "^2.23.10",
+    "lucide": "^1.28.0",
+    "viem": "^2.46.3"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "typescript": "~5.8.0",
+    "vite": "^6.0.0",
+    "vitest": "^4.1.10"
+  }
+}

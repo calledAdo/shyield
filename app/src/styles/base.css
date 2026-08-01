@@ -1,0 +1,64 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--carbon)}
+body{min-width:320px;min-height:100dvh;margin:0;background:var(--carbon);color:var(--paper);font-family:var(--font-body);font-size:16px;line-height:1.55;letter-spacing:0}
+button,input,textarea,select{font:inherit;letter-spacing:0}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+code{font-family:var(--font-mono);overflow-wrap:anywhere}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:0;line-height:1.02}
+h2{max-width:760px;font-size:46px;margin-bottom:var(--space-8)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--private);outline-offset:4px;box-shadow:var(--focus)}
+.skip-link{position:fixed;z-index:100;top:8px;left:8px;padding:10px 14px;background:var(--paper);color:var(--carbon);transform:translateY(-160%)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.skip-link:focus{transform:translateY(0)}
+.site-header{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;width:min(100% - 48px,1200px);min-height:72px;margin-inline:auto;border-bottom:1px solid var(--rule)}
+.brand{display:inline-flex;min-height:44px;align-items:center;font-family:var(--font-mono);font-size:14px;font-weight:700;text-transform:uppercase}
+#primary-nav{display:flex;align-items:center;gap:var(--space-8);font-size:14px}
+#primary-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--secondary)}
+#primary-nav a:last-child{color:var(--paper)}
+#primary-nav a:hover{color:var(--verified)}
+.nav-toggle{display:none}
+.button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:var(--space-2);padding:10px 16px;border:1px solid transparent;border-radius:var(--radius);font-weight:700;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.button.primary{background:var(--verified);color:var(--carbon)}
+.button.primary:hover:not(:disabled){background:var(--paper);transform:translateY(-1px)}
+.button.quiet{border-color:var(--rule);background:var(--surface);color:var(--paper)}
+.button.quiet:hover{border-color:var(--private);color:var(--private)}
+.button.text-button{justify-content:flex-start;padding-inline:0;border:0;background:transparent;color:var(--secondary)}
+.button.text-button:hover{color:var(--paper)}
+.button[aria-busy="true"]::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:action-spin .8s linear infinite}
+.eyebrow,.section-label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;color:var(--private)}
+footer{width:min(100% - 48px,1200px);margin-inline:auto;padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--secondary);font-family:var(--font-mono);font-size:12px}
+.not-found{min-height:70dvh;display:grid;place-content:center;text-align:center}
+.icon-button{display:inline-grid;flex:0 0 44px;width:44px;height:44px;place-items:center;padding:0;border:1px solid transparent;border-radius:var(--radius);background:transparent;color:var(--secondary)}
+.icon-button:hover{border-color:var(--rule);color:var(--paper)}
+.address-control,.account-badge{display:inline-flex;min-width:0;align-items:center;gap:4px}
+.address-control code,.account-badge code{overflow:hidden;text-overflow:ellipsis}
+.account-menu-wrap{position:relative}
+.account-control-button{display:inline-flex;min-height:44px;align-items:center;gap:10px;padding:8px 13px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface-raised);color:var(--paper)}
+.account-control-button:hover{border-color:var(--private)}
+.account-control-button code{font-size:13px}
+.account-menu{position:absolute;z-index:30;top:calc(100% + 8px);right:0;display:grid;width:min(360px,calc(100vw - 32px));gap:10px;padding:16px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface-raised);box-shadow:0 18px 50px rgba(0,0,0,.44)}
+.account-menu>strong{font-size:14px}
+.account-menu>span{color:var(--secondary);font-size:12px}
+.account-menu .address-control{border-block:1px solid var(--rule);padding-block:8px}
+.account-menu .address-control code{min-width:0;font-size:11px}
+.account-menu [data-change-wallet]{min-height:44px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--carbon);color:var(--paper)}
+.action-dialog{width:min(calc(100vw - 32px),560px);max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);color:var(--paper);box-shadow:0 24px 80px rgba(0,0,0,.58)}
+.action-dialog::backdrop{background:rgba(0,0,0,.76)}
+.action-dialog-sheet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 14px;padding:24px}
+.action-dialog-icon{grid-row:1/span 2;display:grid;width:44px;height:44px;place-items:center;border:1px solid var(--rule);border-radius:var(--radius);color:var(--private)}
+.action-dialog-icon[data-phase="preparing"] svg,.action-dialog-icon[data-phase="confirming"] svg{animation:action-spin .8s linear infinite}
+.action-dialog h2{align-self:end;margin:0;font:700 20px/1.25 var(--font-body)}
+.action-dialog #action-dialog-status{margin:0;color:var(--secondary);font-size:13px}
+.action-dialog-body,.action-dialog-controls{grid-column:1/-1}
+.action-dialog-controls{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.action-status-bar{position:fixed;z-index:60;right:20px;bottom:20px;display:flex;width:min(calc(100vw - 40px),520px);align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;border:1px solid var(--private);border-radius:var(--radius);background:var(--surface-raised);box-shadow:0 18px 50px rgba(0,0,0,.48)}
+.action-status-bar>span{display:grid;min-width:0}
+.action-status-bar strong,.action-status-bar small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.action-status-bar strong{font-size:13px}
+.action-status-bar small{color:var(--secondary)}
+@keyframes action-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.action-dialog-icon svg,.button[aria-busy="true"]::before{animation:none!important}}

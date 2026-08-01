@@ -1,0 +1,25 @@
+:root {
+  --carbon:#0b0b0d;
+  --surface:#121216;
+  --surface-raised:#19191e;
+  --rule:#35353d;
+  --paper:#f4f3ee;
+  --secondary:#b3b3bc;
+  --private:#b39afd;
+  --verified:#b9ff4f;
+  --verified-surface:#263817;
+  --danger:#ff7168;
+  --radius:6px;
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:Inter,ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-12:48px;
+  --focus:0 0 0 3px rgba(179,154,253,.42);
+  color-scheme:dark;
+}

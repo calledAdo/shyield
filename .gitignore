@@ -1,0 +1,22 @@
+node_modules/
+artifacts/
+cache/
+types/
+dist/
+.env
+*.log
+.superpowers/
+app/coverage/
+
+# Local agent and planning state
+.agents/
+.claude/
+.codex/
+llmtimeline/
+docs/superpowers/
+
+# Generated verification output
+coverage/
+app/screenshots/
+*.tsbuildinfo
+.DS_Store

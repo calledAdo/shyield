@@ -1,0 +1,24 @@
+{
+  "chainId": 11155111,
+  "address": "0x080d6e702e8a25C5a45C478056EF93BA20c63C89",
+  "deploymentBlock": "11396331",
+  "transactionHash": "0x7b06e359eb07cc1236c2701472873e9eab4689ec8e9177746cb80670bfdeb3e3",
+  "deployedAt": "2026-08-01T12:15:03.790Z",
+  "poolMode": "permissionless",
+  "riskManager": "0x0000000000000000000000000000000000000000",
+  "config": {
+    "maxLtvBps": "6000",
+    "liquidationLtvBps": "7500",
+    "liquidationBonusBps": "500",
+    "epochDuration": "60",
+    "settlementTimeout": "1800",
+    "privacyFeeBps": "25",
+    "withdrawalApprovalLifetime": "900"
+  },
+  "aave": {
+    "pool": "0x6Ae43d3271ff6888e7Fc43Fd7321a503ff738951",
+    "oracle": "0x2da88497588bf89281816106C7259e31AF45a663",
+    "collateralAsset": "0xC558DBdd856501FCd9aaF1E62eae57A9F0629a3c",
+    "borrowAsset": "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8"
+  }
+}
